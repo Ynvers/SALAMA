@@ -1,86 +1,136 @@
-# SALAMA: Scalable African LAnguage Multimodal (Voice and Text) AI Framework
 
-## Overview
-SALAMA is a modular, scalable, and open-source Speech-to-Speech (STS) AI framework designed for African languages, starting with a proof-of-concept in Swahili. It bridges the linguistic digital divide by enabling end-to-end voice interaction — transforming speech input into speech output through:
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange)
+![HuggingFace](https://img.shields.io/badge/HuggingFace-Transformers-yellow)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-1. **Speech-to-Text (STT)** – Accurate transcription of African languages under varied acoustic conditions.
-2. **Language Understanding (LLM)** – Context-aware language comprehension and response generation.
-3. **Text-to-Speech (TTS)** – Natural, culturally authentic voice synthesis.
+# **SALAMA: Scalable African LAnguage Multimodal (Voice & Text) AI Framework**
 
-The framework is designed to be extensible, allowing for easy integration of new African languages and multimodal capabilities.
+## **Overview**
+**SALAMA** is a scalable, modular, and open-source **Speech-to-Speech (STS) AI framework** built to empower African languages in voice-driven applications. Starting with a Swahili proof-of-concept, SALAMA enables seamless end-to-end voice interaction by converting speech → text → intelligent response → speech.
 
-## Features
-- **Modular Architecture** – Swap or upgrade STT, LLM, or TTS independently.
-- **Optimized for Low-Resource Languages** – Fine-tuned models for Swahili, adaptable to other languages.
-- **Multimodal Ready** – Future expansion to incorporate visual and other modalities.
-- **End-to-End Pipeline** – Seamless speech input → processing → speech output.
-- **Open and Extensible** – Supports community-driven language additions.
+The goal is simple: **bridge the African linguistic digital divide** by providing high-quality, culturally aligned speech and language intelligence systems.
 
-## System Architecture
+### **Core Pipeline**
+1. **Speech-to-Text (STT)** – Robust transcription for African languages, optimized for noisy and low-resource environments.  
+2. **Language Understanding (LLM)** – Context-aware reasoning, response generation, and natural language understanding.  
+3. **Text-to-Speech (TTS)** – Natural, expressive, and culturally relevant voice synthesis.
+
+Built with extensibility in mind, SALAMA allows easy addition of new African languages and future multimodal capabilities.
+
+---
+
+## **Key Features**
+- **🔧 Modular Architecture** – STT, LLM, and TTS can be swapped, upgraded, or fine-tuned independently.  
+- **🌍 Built for Low-Resource Languages** – Swahili models fine-tuned for African speech patterns and dialectal variations.  
+- **🖼️ Multimodal-Ready** – Framework designed to support additional modalities such as vision in future iterations.  
+- **⚡ End-to-End Real-Time Pipeline** – Optimized for low-latency voice interaction.  
+- **🧩 Extensible & Community-Friendly** – Simple configuration flow for integrating new languages or tasks.
+
+---
+
+## **System Architecture**
 ```
 Speech Input → STT Module → LLM Module → TTS Module → Speech Output
 ```
-- **STT:** OpenAI Whisper Small fine-tuned for Swahili.
-- **LLM:** UlizaLlama 7B, Google Gemma, or LLaMA 3.2 with Swahili fine-tuning.
-- **TTS:** Facebook MMS Swahili TTS using VITS architecture.
 
-## Evaluation Summary
-- **STT:** Achieved significant WER reduction compared to baseline Whisper.
-- **LLM:** High accuracy in Swahili NER, Q&A, translation, and sentiment analysis.
-- **TTS:** MOS score comparable to human speech for low-resource contexts.
-- **End-to-End:** Optimized for low-latency, real-time voice interaction.
+- **STT:** Whisper Small, fine-tuned for Swahili speech.  
+- **LLM:** UlizaLlama 7B, Gemma, or LLaMA 3.2 with Swahili instruction tuning.  
+- **TTS:** Facebook MMS Swahili TTS (VITS-based) for natural voice synthesis.
 
-## Installation
-### 1. Clone the repository
+---
+
+## **Evaluation Summary**
+- **STT:** Significant WER improvements over baseline Whisper on real-world Swahili speech.  
+- **LLM:** Strong performance in Swahili NER, Q&A, translation, and sentiment tasks.  
+- **TTS:** Mean Opinion Score (MOS) competitive with human-like speech in low-resource settings.  
+- **End-to-End:** Low latency and stable throughput suitable for conversational agents.
+
+---
+
+## **Installation**
+
+### **1. Clone the repository**
 ```bash
 git clone https://github.com/yourusername/salama.git
 cd salama
 ```
-### 2. Create a virtual environment
+
+### **2. Create a virtual environment**
 ```bash
 python -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 ```
-### 3. Install dependencies
+
+### **3. Install dependencies**
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
-### Run the STS Pipeline
+---
+
+## **Usage**
+
+### **Run the Speech-to-Speech Pipeline**
 ```bash
 python run_salama.py --input_audio path/to/audio.wav
 ```
-### Options
-- `--language` – Target language (default: Swahili)
-- `--realtime` – Enable real-time microphone streaming
-- `--save_output` – Save synthesized speech to file
 
-## Project Structure
+### **Available Options**
+| Argument | Description |
+|----------|-------------|
+| `--language` | Target processing language (default: Swahili) |
+| `--realtime` | Enable real-time microphone streaming |
+| `--save_output` | Save final synthesized speech |
+
+---
+
+## **Project Structure**
 ```
 SALAMA/
-├── stt/          # Speech-to-Text module
-├── llm/          # Language Understanding module
-├── tts/          # Text-to-Speech module
-├── data/         # Datasets and preprocessing scripts
-├── utils/        # Utility functions
-├── run_salama.py # Main pipeline script
+├── stt/             # Speech-to-Text module
+├── llm/             # Language Understanding module
+├── tts/             # Text-to-Speech module
+├── data/            # Datasets + preprocessing
+├── utils/           # Shared utility scripts
+├── run_salama.py    # Main pipeline entrypoint
 └── README.md
 ```
 
-## Language Expansion
-To add a new African language:
-1. Collect and preprocess audio–text datasets.
-2. Fine-tune STT, LLM, and TTS models.
-3. Integrate into the SALAMA pipeline by updating the module configurations.
+---
 
-## License
-This project is licensed under the MIT License – see the [LICENSE](LICENSE) file for details.
+## **Adding a New African Language**
+To extend SALAMA with a new language:
 
-## Contributing
-We welcome contributions to extend SALAMA to more African languages and modalities. Please fork the repo, make your changes, and submit a pull request.
+1. **Collect & preprocess** aligned audio-text datasets.  
+2. **Fine-tune** the STT, LLM, and TTS modules or provide pretrained alternatives.  
+3. **Register the language** by updating configuration files in the framework.  
+4. **Test end-to-end** to ensure smooth STS performance.
 
-## Contact
-For collaborations or inquiries:
-- **Email:** email@example.com
-- **GitHub:** [yourusername](https://github.com/username)
+---
+
+## **License**
+This project is released under the **MIT License**.  
+See the LICENSE file for full terms.
+
+---
+
+## **Contributing**
+Contributions are welcome!  
+You can help by:
+
+- Adding new languages  
+- Improving model performance  
+- Enhancing documentation  
+- Building new multimodal extensions  
+
+Please fork the repository, create a feature branch, and open a pull request.
+
+---
+
+## **Contact**
+For questions, collaborations, or partnerships:
+
+- **Email:** gilles.hacheme@ai4innov.com 
+- **GitHub:** https://github.com/Ai4Innov
+
