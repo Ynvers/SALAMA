@@ -1,0 +1,52 @@
+seed: 42
+
+model_name: Jacaranda/UlizaLlama3
+tokenizer_name: Jacaranda/UlizaLlama3
+
+dataset_repo: kadehi/alpaca-swahili   # replace if you use another Alpaca Swahili dataset
+train_split: train
+eval_split: null                      # if null, a small eval split will be made from train
+eval_ratio: 0.05
+text_fields:                          # expected fields in the dataset
+  instruction: instruction
+  input: input
+  output: output
+
+system_prompt: "You are a helpful Swahili assistant. Respond in Swahili."
+max_length: 1024
+
+train_batch_size: 2
+eval_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 2e-4
+weight_decay: 0.0
+num_train_epochs: 3
+max_steps: -1
+warmup_steps: 100
+logging_steps: 50
+eval_steps: 500
+save_steps: 500
+save_total_limit: 2
+
+use_4bit: true
+bf16: true
+fp16: false
+gradient_checkpointing: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+output_dir: outputs/uliza-llama3-alpaca-swahili
+push_to_hub: false
+hub_model_id: your-username/uliza-llama3-alpaca-swahili-lora
+

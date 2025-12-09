@@ -1,0 +1,16 @@
+__pycache__/
+.cache/
+.datasets/
+.venv/
+venv/
+outputs/
+checkpoints/
+wandb/
+*.log
+*.ckpt
+*.bin
+*.pt
+*.safetensors
+*.jsonl
+*.ipynb_checkpoints/
+
