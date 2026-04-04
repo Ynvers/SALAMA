@@ -1,0 +1,181 @@
+# =============================================================================
+# SALAMA — pyproject.toml
+# =============================================================================
+# NOTE on GPU / CUDA support:
+#   pyproject.toml does not support --extra-index-url, so the core deps list
+#   torch/torchaudio/torchvision *without* the +cu121 suffix.  pip will pull
+#   the default (CPU) wheels.  For CUDA wheels, install torch manually first:
+#
+#     pip install torch==2.5.1+cu121 torchaudio==2.5.1+cu121 \
+#                 torchvision==0.20.1+cu121 \
+#                 --extra-index-url https://download.pytorch.org/whl/cu121
+#
+#   …then install the rest:   pip install -e ".[gpu]"
+#
+#   Alternatively, use the root requirements.txt which handles this natively.
+# =============================================================================
+
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+# ---------------------------------------------------------------------------
+# Project metadata  (PEP 621)
+# ---------------------------------------------------------------------------
+[project]
+name = "salama"
+version = "0.1.0"
+description = "SALAMA: Scalable African LAnguage Multimodal (Voice & Text) AI Framework"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Ai4Innov", email = "gilles.hacheme@ai4innov.com"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+dependencies = [
+    # -- Core ML frameworks ---------------------------------------------------
+    "torch>=2.5.0",
+    "torchaudio>=2.5.0",
+    "torchvision>=0.20.0",
+    "transformers>=4.51.3",
+    "huggingface-hub>=0.30.0",
+    "accelerate>=0.30.0",
+    "datasets>=3.0.0",
+    # -- Audio ----------------------------------------------------------------
+    "librosa>=0.10.2",
+    "soundfile>=0.12.1",
+    "sounddevice>=0.5.1",
+    "espeakng-loader>=0.2.2",
+    "phonemizer-fork @ git+https://github.com/thewh1teagle/phonemizer-fork@aa26b4cf2c518386a8c2dcea5c6f0866cde10bd3",
+    # -- Data / numerics ------------------------------------------------------
+    "numpy>=2.0.0",
+    "scipy>=1.13.0",
+    "numba>=0.60.0",
+    # -- Utilities ------------------------------------------------------------
+    "tqdm>=4.67.0",
+    "PyYAML>=6.0",
+    "tiktoken",
+    "ollama>=0.4.6",
+    "pydantic>=2.10.0",
+    "requests>=2.32.0",
+    "colorlog>=6.9.0",
+    "tabulate>=0.9.0",
+]
+
+# ---------------------------------------------------------------------------
+# Optional extras
+# ---------------------------------------------------------------------------
+[project.optional-dependencies]
+# GPU runtime (CUDA).  See top-of-file note about torch CUDA wheels.
+gpu = [
+    "onnxruntime-gpu",
+]
+# CPU-only runtime (no CUDA required)
+cpu = [
+    "onnxruntime",
+]
+# STT training dependencies
+stt = [
+    "evaluate>=0.4.2",
+    "jiwer>=3.0.4",
+]
+# LLM fine-tuning dependencies
+llm = [
+    "peft>=0.12.0",
+    "bitsandbytes>=0.43.0",
+    "sentencepiece>=0.1.99",
+]
+# TTS training dependencies (all covered by core deps)
+tts = []
+# All training deps combined
+train = [
+    "salama[stt,llm,tts]",
+]
+# Development & CI tools
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4.0",
+    "mypy>=1.0",
+    "pre-commit>=3.0",
+]
+# Everything
+all = [
+    "salama[gpu,train,dev]",
+]
+
+# ---------------------------------------------------------------------------
+# Entry points
+# ---------------------------------------------------------------------------
+# SALAMA/main.py exposes a main() function that drives the interactive CLI.
+# NOTE: The SALAMA package directory currently uses _init_.py (single
+# underscores) instead of __init__.py.  Rename it to __init__.py for this
+# console-script entry point to work correctly.
+[project.scripts]
+salama = "SALAMA.main:main"
+
+# ---------------------------------------------------------------------------
+# Project URLs
+# ---------------------------------------------------------------------------
+[project.urls]
+Homepage = "https://github.com/Ai4Innov/SALAMA"
+Repository = "https://github.com/Ai4Innov/SALAMA"
+Issues = "https://github.com/Ai4Innov/SALAMA/issues"
+Documentation = "https://github.com/Ai4Innov/SALAMA/tree/main/docs"
+
+# ---------------------------------------------------------------------------
+# Setuptools configuration
+# ---------------------------------------------------------------------------
+[tool.setuptools.packages.find]
+include = ["SALAMA*"]
+
+# ---------------------------------------------------------------------------
+# Ruff (linter + formatter)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["SALAMA", "SALAMA_STT", "SALAMA_LLM", "SALAMA_TTS"]
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
