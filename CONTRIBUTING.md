@@ -226,7 +226,7 @@ Violations may result in removal from the project. If you experience or witness 
 
 For questions, suggestions, or to discuss larger contributions, reach out to:
 
-📧 **gilles.hacheme@ai4innov.com**
+📧 **contact@ai4innov.com**
 
 ---
 

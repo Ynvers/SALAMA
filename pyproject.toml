@@ -30,7 +30,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
-    {name = "Ai4Innov", email = "gilles.hacheme@ai4innov.com"},
+    {name = "Ai4Innov", email = "contact@ai4innov.com"},
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",

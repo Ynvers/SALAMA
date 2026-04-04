@@ -156,6 +156,6 @@ Please fork the repository, create a feature branch, and open a pull request.
 ## **Contact**
 For questions, collaborations, or partnerships:
 
-- **Email:** gilles.hacheme@ai4innov.com 
+- **Email:** contact@ai4innov.com 
 - **GitHub:** https://github.com/Ai4Innov
 
