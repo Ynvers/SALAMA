@@ -48,12 +48,20 @@ Speech Input → STT Module → LLM Module → TTS Module → Speech Output
 
 ---
 
+## **Prerequisites**
+- **Python 3.9+**
+- **Ollama** – must be installed and running for LLM inference (`ollama serve`)
+- **CUDA-capable GPU** – recommended for STT and TTS model inference
+- **espeak-ng** – required for TTS phonemization (`sudo apt install espeak-ng`)
+
+---
+
 ## **Installation**
 
 ### **1. Clone the repository**
 ```bash
-git clone https://github.com/yourusername/salama.git
-cd salama
+git clone https://github.com/Ai4Innov/SALAMA.git
+cd SALAMA
 ```
 
 ### **2. Create a virtual environment**
@@ -71,30 +79,47 @@ pip install -r requirements.txt
 
 ## **Usage**
 
-### **Run the Speech-to-Speech Pipeline**
+### **Run the Interactive CLI**
 ```bash
-python run_salama.py --input_audio path/to/audio.wav
+python SALAMA/main.py
 ```
 
-### **Available Options**
-| Argument | Description |
-|----------|-------------|
-| `--language` | Target processing language (default: Swahili) |
-| `--realtime` | Enable real-time microphone streaming |
-| `--save_output` | Save final synthesized speech |
+SALAMA starts an interactive CLI (the **Weebo** assistant) that prompts you to select a processing mode:
+
+### **Available Modes**
+| Mode | Name | Description |
+|------|------|-------------|
+| 1 | Speech-to-Speech | Voice → LLM → Voice |
+| 2 | Text-to-Text | Text → LLM → Text |
+| 3 | Speech → LLM → Text | Voice input, text response |
+| 4 | Text → LLM → Speech | Text input, voice response |
+| 5 | Direct Speech-to-Text | Transcription only (no LLM) |
+| 6 | Direct Text-to-Speech | Synthesis only (no LLM) |
 
 ---
 
 ## **Project Structure**
 ```
 SALAMA/
-├── stt/             # Speech-to-Text module
-├── llm/             # Language Understanding module
-├── tts/             # Text-to-Speech module
-├── data/            # Datasets + preprocessing
-├── utils/           # Shared utility scripts
-├── run_salama.py    # Main pipeline entrypoint
-└── README.md
+├── README.md            # Project documentation
+├── requirements.txt     # Consolidated dependencies
+├── SALAMA/              # Main pipeline & integration
+│   ├── main.py          # Interactive CLI (Weebo class)
+│   ├── requirements.txt
+│   ├── voices.json      # Pre-computed voice embeddings
+│   └── configs/
+├── SALAMA_STT/          # Speech-to-Text module
+│   ├── src/             # data_prep.py, train.py, utils.py
+│   ├── configs/         # config.yaml
+│   └── requirements.txt
+├── SALAMA_LLM/          # Language Model module
+│   ├── src/             # train_uliza.py, utils.py
+│   ├── configs/         # uliza_config.yaml
+│   └── requirements.txt
+└── SALAMA_TTS/          # Text-to-Speech module
+    ├── src/             # data_prep.py, train.py, utils.py
+    ├── configs/         # config.yaml
+    └── requirements.txt
 ```
 
 ---
