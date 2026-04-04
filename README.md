@@ -124,6 +124,68 @@ SALAMA/
 
 ---
 
+## **Models**
+
+SALAMA uses three AI models. Base models are available on HuggingFace; fine-tuned versions are produced by the training pipelines.
+
+### **Base Models (HuggingFace)**
+
+| Module | Model | HuggingFace URL | Access |
+|--------|-------|-----------------|--------|
+| **STT** | Whisper Small | [openai/whisper-small](https://huggingface.co/openai/whisper-small) | Public |
+| **LLM** | UlizaLlama 3 (7B) | [Jacaranda/UlizaLlama3](https://huggingface.co/Jacaranda/UlizaLlama3) | Public |
+| **TTS** | MMS TTS Swahili | [facebook/mms-tts-swa](https://huggingface.co/facebook/mms-tts-swa) | Public |
+
+### **Training Dataset**
+
+| Dataset | HuggingFace URL | Used By |
+|---------|-----------------|---------|
+| Common Voice 17.0 (Swahili) | [mozilla-foundation/common_voice_17_0](https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0) | STT, TTS |
+| Alpaca Swahili | [kadehi/alpaca-swahili](https://huggingface.co/datasets/kadehi/alpaca-swahili) | LLM |
+
+### **How to Download Models**
+
+**Option 1 — Automated (recommended):**
+```bash
+python scripts/download_models.py --all
+```
+
+**Option 2 — Manual download via HuggingFace CLI:**
+```bash
+# Install the CLI
+pip install huggingface-hub
+
+# Login (required for gated models/datasets like Common Voice)
+huggingface-cli login
+
+# Download STT base model
+huggingface-cli download openai/whisper-small --local-dir SALAMA/models/SALAMA_B3
+
+# Download TTS base model
+huggingface-cli download facebook/mms-tts-swa --local-dir SALAMA/models/mms-tts-swa
+
+# Pull LLM via Ollama (must have Ollama installed)
+ollama pull ulizallama:latest
+```
+
+**Option 3 — In Python:**
+```python
+from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+# STT
+processor = WhisperProcessor.from_pretrained("openai/whisper-small")
+model = WhisperForConditionalGeneration.from_pretrained("openai/whisper-small")
+
+# TTS
+from transformers import VitsModel, AutoTokenizer
+tts_model = VitsModel.from_pretrained("facebook/mms-tts-swa")
+tts_tokenizer = AutoTokenizer.from_pretrained("facebook/mms-tts-swa")
+```
+
+> **Note:** Some HuggingFace datasets (e.g., Common Voice) require accepting license terms on the dataset page and setting a `HF_TOKEN`. See `.env.example` for configuration.
+
+---
+
 ## **Adding a New African Language**
 To extend SALAMA with a new language:
 
